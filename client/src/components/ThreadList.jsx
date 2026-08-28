@@ -21,29 +21,25 @@
 // (GET /api/threads?search=react&sort=newest); changing the sort refetches
 // immediately with the new sort in the URL.
 // ─────────────────────────────────────────────────────────────
-import { useState } from "react";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { getThreads } from "../services/threads.service";
 import SearchBar from "./SearchBar.jsx";
 import SortDropdown from "./SortDropdown.jsx";
-import { useDebounce } from "../hooks/useDebounce.js";
 
 export default function ThreadList() {
-  const [search, setSearch] = useState("");
-  const [sort, setSort] = useState("newest");
-  const debouncedSearch = useDebounce(search, 300);
+  // TODO: add search + sort state and debounce the search value.
 
-  const { data = [], isPending, isError, error } = useQuery({
-    queryKey: ["threads", { search: debouncedSearch, sort }],
-    queryFn: ({ queryKey }) => getThreads(queryKey[1]),
-    placeholderData: keepPreviousData,
+  const { data, isPending, isError, error } = useQuery({
+    queryKey: ["threads"], // TODO: make dynamic → ["threads", { search: debouncedSearch, sort }]
+    queryFn: getThreads, // TODO: ({ queryKey }) => getThreads(queryKey[1])
   });
 
   return (
     <div>
       <div className="filters">
-        <SearchBar value={search} onChange={setSearch} />
-        <SortDropdown value={sort} onChange={setSort} />
+        {/* TODO: wire value + onChange to your state */}
+        <SearchBar value="" onChange={() => {}} />
+        <SortDropdown value="newest" onChange={() => {}} />
       </div>
 
       {isError && <p className="err">Error: {error.message}</p>}
